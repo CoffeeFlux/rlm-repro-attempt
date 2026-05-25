@@ -1,0 +1,11 @@
+# Use the paper-era commit of the RLM library (97bbe97 = last commit before
+# the May 13, 2026 dict-based final-answer change; paper v3 was May 11, 2026).
+rlms @ git+https://github.com/alexzhang13/rlm@97bbe97
+
+openai>=2.0.0
+datasets>=4.0.0
+torch>=2.0.0
+numpy>=1.24
+python-dateutil>=2.8
+matplotlib>=3.8
+litellm  # transitive dep of the paper-era rlm code
