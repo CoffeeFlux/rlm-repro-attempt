@@ -1,0 +1,9 @@
+Exact counts across 3182 questions:
+human being: 160
+description and abstract concept: 378
+location: 204
+numeric value: 400
+entity: 1107
+abbreviation: 933
+Total: 3182
+Least-common label(s): human being

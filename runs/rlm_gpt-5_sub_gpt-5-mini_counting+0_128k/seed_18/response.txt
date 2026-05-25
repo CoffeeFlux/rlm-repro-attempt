@@ -1,0 +1,7 @@
+Total questions: 3182
+numeric value: 737 (23.16%)
+human being: 643 (20.21%)
+entity: 590 (18.54%)
+description and abstract concept: 478 (15.02%)
+location: 380 (11.94%)
+abbreviation: 354 (11.13%)

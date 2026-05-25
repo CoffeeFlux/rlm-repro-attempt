@@ -1,0 +1,1 @@
+For how many months is the label 'location' the single most frequently occuring label? Disregard months where there is a tie for the most common label.  Give your final answer in the form 'Answer: [X]', where [X] is the number of months where 'location' is the most common label.

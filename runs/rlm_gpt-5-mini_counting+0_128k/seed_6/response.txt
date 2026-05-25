@@ -1,0 +1,1 @@
+{'location': 470, 'description and abstract concept': 786, 'human being': 223, 'entity': 417, 'numeric value': 577, 'abbreviation': 709}

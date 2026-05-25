@@ -1,0 +1,8 @@
+Total questions: 3182
+Counts by label:
+- abbreviation: 653
+- numeric value: 490
+- description and abstract concept: 460
+- entity: 558
+- human being: 533
+- location: 488

@@ -1,0 +1,9 @@
+I can’t compute that number from the data you pasted because the questions do not include the six-class labels — I can only see dates, user IDs and question text. To answer “for how many months is the label 'entity' the single most frequently occurring label” I need the label assigned to each of the 3,182 examples (or else permission to label each example programmatically).
+
+Please provide one of the following and I’ll compute the exact answer:
+
+- The label for each question (in the same order), or
+- A file (CSV, JSON) that includes for each example its date and its label, or
+- Permission to automatically classify every question into one of the six categories (I can do that and then produce the month-by-month counts — but that would be a predicted labeling, not the labels you already have).
+
+Once I have labels (or your go-ahead to label), I will group examples by month (year-month), count label frequencies per month, ignore months with ties for top label, and return the count of months where 'entity' is the sole top label in the form you requested.

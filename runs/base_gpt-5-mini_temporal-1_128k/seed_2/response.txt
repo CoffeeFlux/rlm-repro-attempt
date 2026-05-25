@@ -1,0 +1,14 @@
+I can’t give an exact count because the dataset you pasted contains only the question text and dates — it doesn’t include the preassigned label for each question (one of the six categories). Your instruction requires an exact, non-approximate result computed from those per-example labels, and I don’t have them.
+
+I can proceed in either of two ways — tell me which you prefer:
+
+1) If you have the true labels (one of: entity, abbreviation, description and abstract concept, numeric value, human being, location) for each of the 3,182 questions, provide that list (e.g., a file or a column-aligned list). I will parse the dates, aggregate by month, and return the number of months in which the label "entity" is the single most frequent (disregarding ties). If you paste or upload the labels (matching order to the questions), I’ll compute the exact answer and return it in the requested format.
+
+2) If you do not have the labels but want me to derive them from the question text, I can automatically classify each question using rule-based heuristics (or a light ML classifier). I can then compute the monthly counts and give the requested result — but note this would be an inferred labeling (not the ground-truth labels) and therefore not the exact answer you asked for. If you want this, I can (a) describe the heuristics I’d use, or (b) provide runnable Python code that:
+   - parses the date of each line to month-year,
+   - applies the labeling heuristics to assign one of the six labels,
+   - aggregates counts per month,
+   - counts months where "entity" is strictly the top label,
+   - prints "Answer: [X]".
+
+If you choose (1), paste the labels (or a link to them). If you choose (2), tell me whether you want the heuristics described or the ready-to-run script and I’ll produce it and the computed result.

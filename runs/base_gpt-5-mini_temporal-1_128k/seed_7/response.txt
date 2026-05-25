@@ -1,0 +1,7 @@
+I can’t answer that exactly from the information shown. The question requires counting, for each month (e.g., "Apr 2022", "May 2022", …), which of the six label categories occurs most often among the examples in that month — but the dataset lines you provided do not include the labels for each question (only the question text and date). Without the label assigned to every example I cannot compute the per-month label frequencies or determine months where 'entity' is the unique top label.
+
+If you can provide either
+- the label (one of the six categories) for each example, or
+- a precomputed per-month breakdown of counts by label,
+
+I will compute the exact answer and return it in the requested format.

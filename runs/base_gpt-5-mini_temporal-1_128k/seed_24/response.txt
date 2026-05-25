@@ -1,0 +1,8 @@
+I can only give an exact answer if I compute the label counts per month from the full set of 3182 examples. I don't have the label (one of the six categories) for each line automatically available — those labels would need to be assigned to every question and then tallied by month.
+
+Do you want me to:
+
+- (A) Assign labels programmatically from the text and compute the exact per-month counts (I can show the code/logic I would use), or
+- (B) Have you provide the preassigned label for each question (or a file with them), and I'll compute the requested number precisely?
+
+I can't responsibly guess or approximate the number. Tell me which option you prefer and I'll proceed and report the exact value in the required "Answer: [X]" format.

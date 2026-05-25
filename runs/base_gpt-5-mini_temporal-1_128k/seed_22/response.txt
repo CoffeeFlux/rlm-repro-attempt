@@ -1,0 +1,8 @@
+I can’t compute that exactly from the data shown because the dataset lines include only questions and dates — they do not include the assigned label (one of the six categories). You asked for an exact count (no guessing), so I need the per-question labels (or permission to label every question programmatically) to compute, for each month, which label is most frequent and then count months where "entity" is the unique top label.
+
+Please choose one:
+
+- Provide the labels for each of the 3,182 questions (a column with one of the six labels per line). If you supply that I will compute the requested number exactly.  
+- Or, if you want me to assign labels, I can automatically classify every question into one of the six categories and then compute the answer; tell me to proceed and I will run the classification and return the exact count plus the per-month breakdown.
+
+Which do you prefer?

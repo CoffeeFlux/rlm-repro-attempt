@@ -1,0 +1,8 @@
+numeric value: 448
+human being: 415
+abbreviation: 267
+entity: 1600
+location: 338
+description and abstract concept: 114
+
+Label: entity

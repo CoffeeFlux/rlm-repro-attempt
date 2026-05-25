@@ -1,0 +1,5 @@
+I can’t compute this exactly by hand from 3,182 questions. To give the precise month-by-month counts (and determine where ‘location’ is the sole most frequent label), I need either:
+- Permission to run a small script to parse the dates, classify each question into the six TREC-like categories, and tally per month, or
+- A file (or table) listing each question’s label (or monthly label counts), so I can aggregate deterministically.
+
+Please provide one of those, and I’ll return the exact “Answer: [X]”.

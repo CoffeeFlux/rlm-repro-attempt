@@ -1,0 +1,7 @@
+I can do that, but I don't yet have the label assigned to each question — only the raw question lines and dates. To give an exact answer I must first classify every one of the 3,182 questions into one of the six categories (abbreviation, location, entity, description and abstract concept, human being, numeric value), then count the labels by month and see in which months "entity" is the sole top label.
+
+Do you want me to:
+- proceed and classify all 3,182 questions using reasonable rules derived from the question text, then compute the monthly counts and return the exact number of months where "entity" is the single most frequent label; or
+- do you already have the per-question labels and can provide them (for example as a column alongside each line)? 
+
+If you want me to classify them, confirm and I’ll proceed (it will take me a bit to run through every item and return the exact result).

@@ -1,0 +1,1 @@
+I don’t have the label for each of the 3182 questions, so I can’t compute monthly counts by label. If you provide the labeled data (or a file with each question’s label), I can calculate exactly how many months have ‘location’ as the sole most frequent label.

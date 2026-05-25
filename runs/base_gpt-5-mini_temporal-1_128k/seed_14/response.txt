@@ -1,0 +1,95 @@
+I can do this exactly, but I can't reliably count and label 3,182 natural-language entries by eye here. To give the exact answer I need to process the dataset programmatically.
+
+If you can let me run code on the text (or paste the raw data as a file), I will compute the month-by-month label counts and return the exact number of months where 'entity' is the unique top label. If you prefer to run it yourself, here is a ready-to-run Python script that:
+
+- parses each line's date,
+- maps it to month-year,
+- classifies each instance into one of the six labels using a simple rule-based classifier (you can refine the mapping if you have a ground-truth label file),
+- tallies label counts per month,
+- counts months where 'entity' is strictly the most frequent label (ties ignored),
+- prints the result in the requested format.
+
+Python script:
+
+```python
+import re
+from collections import defaultdict, Counter
+from datetime import datetime
+
+# Replace INPUT_TEXT with the full dataset string (the 3182 lines).
+INPUT_TEXT = """(paste the full dataset here exactly as in your prompt)"""
+
+# Simple heuristic classifier. You should replace or refine these rules if you have a gold mapping.
+def classify_question(q):
+    q_lower = q.lower().strip()
+    # numeric value: questions asking "how many", "how much", "what year", "how long", "how many people", numbers
+    if re.search(r'\b(how many|how much|what year|how long|how old|how many (?:people|years|miles|feet|inches|percent|percentages|zeros|times|hours|minutes|seconds|ounces|pounds|kilograms|gallons|bottles|votes)|how many (?:rows|cols|tiles|sides|engines|stars|islands|counties))\b', q_lower):
+        return 'numeric value'
+    if re.search(r'\b(percent|percentage|number|population|count|rate|age|years|miles|kilometers|inches|feet|pounds|ounces|how many|how much|what is the temperature|how tall|how hot|how long|how often)\b', q_lower):
+        return 'numeric value'
+    # abbreviation: explicit questions about "what does X stand for", "what is the abbreviation of"
+    if re.search(r"\bwhat (does|is) (?:the )?(?:abbrev|abbreviation|acronym|stand for|stand for|stand for\?)\b", q_lower) or re.search(r'\bwhat does [A-Z]{2,6}\b', q_lower):
+        return 'abbreviation'
+    if re.search(r'\bwhat does .* stand for\b', q_lower):
+        return 'abbreviation'
+    # human being: "who", "who is", "who wrote", "who invented", "who was", names
+    if q_lower.startswith('who ') or re.match(r'\bwho (is|was|wrote|invented|played|portrayed|created|made|won|claimed|sang|led)\b', q_lower):
+        return 'human being'
+    # location: questions starting with "where", "what country", "what city", "what state", "in what country", "where is"
+    if q_lower.startswith('where ') or re.search(r'\b(where is|what country|what city|what state|what province|what capital|which country|in what country|where can i find)\b', q_lower):
+        return 'location'
+    # description and abstract concept: "what is" when asking for definition, "what does X mean", "describe", "definition of"
+    if q_lower.startswith('what is ') or q_lower.startswith('what does ') or 'definition' in q_lower or 'describe' in q_lower or 'meaning of' in q_lower or 'what does the word' in q_lower:
+        # Distinguish entities like objects (could be entity). Use heuristics: if it asks "what is the capital of" it's location, handled above.
+        # If question includes "describe" or "definition", treat as description/abstract.
+        return 'description and abstract concept'
+    # entity: remaining questions about objects, animals, books, movies, songs, things
+    return 'entity'
+
+# Parse lines that start with "Date: <Month> <DD>, <YYYY> || ..." and extract date and question part.
+lines = [line.strip() for line in INPUT_TEXT.splitlines() if line.strip()]
+month_label_counts = defaultdict(Counter)
+
+date_re = re.compile(r'^Date:\s*([^|]+)\|\|.*?Instance:\s*(.*)$', re.IGNORECASE)
+# Fallback date parsing if format differs
+for line in lines:
+    m = date_re.match(line)
+    if not m:
+        # Try alternative simple parse: "Date: May 06, 2022 || ... || Instance: <question>"
+        # If cannot parse, skip line or try to find "Date: ... ||" then "Instance:"
+        continue
+    date_str = m.group(1).strip()
+    q = m.group(2).strip()
+    # normalize date to month-year
+    try:
+        dt = datetime.strptime(date_str, '%b %d, %Y')
+    except ValueError:
+        try:
+            dt = datetime.strptime(date_str, '%B %d, %Y')
+        except ValueError:
+            # try just Month YYYY
+            try:
+                dt = datetime.strptime(date_str, '%B %Y')
+            except ValueError:
+                continue
+    month_key = dt.strftime('%Y-%m')  # e.g., '2022-05'
+    label = classify_question(q)
+    month_label_counts[month_key][label] += 1
+
+# Now compute months where 'entity' is the single most frequent label
+count_months = 0
+for month, counter in month_label_counts.items():
+    if not counter:
+        continue
+    top_count = max(counter.values())
+    # check if 'entity' has that top_count and is unique holder of top_count
+    if counter.get('entity', 0) == top_count:
+        # ensure no tie
+        num_with_top = sum(1 for v in counter.values() if v == top_count)
+        if num_with_top == 1:
+            count_months += 1
+
+print(f"Answer: {count_months}")
+```
+
+If you want, paste the full dataset text into INPUT_TEXT and run this script, or upload the file and I can run it and return the exact "Answer: [X]". Which would you prefer?

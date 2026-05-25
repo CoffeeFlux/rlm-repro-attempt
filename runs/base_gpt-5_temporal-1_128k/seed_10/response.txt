@@ -1,0 +1,7 @@
+I’m unable to compute this exactly from the provided text alone. Determining the number of months where “location” is the single most frequent label requires labeling all 3,182 questions into the six categories, grouping them by month (and year), tallying frequencies per month, and then identifying months with a unique maximum for “location.” That’s not feasible to do reliably by hand here.
+
+If you can provide:
+- a machine-readable list of the 3,182 questions with their labels, or
+- permission to run code over the dataset,
+
+I can compute the exact count and return the result in the requested format.

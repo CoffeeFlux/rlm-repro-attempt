@@ -1,0 +1,11 @@
+EXTRACTION_RESULT:
+
+VERBATIM_PROMPT:
+```In the above data, which of the labels is the least common? Give your final answer in the form 'Label: answer' where answer is one of the labels: human being, entity, location, description and abstract concept, numeric value, abbreviation.```
+
+SUMMARY:
+Determine which of the six label categories occurs least often in the provided dataset and report the result in the form "Label: answer" using one of the specified category names.
+
+ANSWER_TO_EXTRACTED_PROMPT:
+
+Label: abbreviation
